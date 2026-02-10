@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daan Bakker — Persoonlijke ontwikkeling & maatschappelijke impact</title>
+    <meta name="description" content="Daan Bakker is projectofficier bij MDT Missie, medeoprichter van In the Lead en trainer in ademhaling & persoonlijke ontwikkeling.">
+    <meta name="author" content="Daan Bakker">
+    <meta property="og:title" content="Daan Bakker">
+    <meta property="og:description" content="Van persoonlijke groei tot maatschappelijke impact">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dmabakker.nl">
+    <meta property="og:image" content="https://dmabakker.nl/portrait.jpg">
+    <meta property="og:locale" content="nl_NL">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%231B2A4A'/><text x='50' y='68' font-family='Georgia,serif' font-size='42' font-weight='bold' fill='%23FAFAF7' text-anchor='middle'>DB</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Daan Bakker",
+        "url": "https://dmabakker.nl",
+        "jobTitle": ["Projectofficier bij MDT Missie", "Medeoprichter In the Lead", "Trainer ademhaling & persoonlijke ontwikkeling"],
+        "worksFor": [
+            { "@type": "Organization", "name": "MDT Missie", "url": "https://mdtmissie.nl" },
+            { "@type": "Organization", "name": "In the Lead", "url": "https://in-the-lead.nl" }
+        ],
+        "sameAs": ["https://linkedin.com/in/dmabakker"],
+        "email": "dmabakker@hotmail.com",
+        "image": "https://dmabakker.nl/portrait.jpg"
+    }
+    </script>
+    <style>
+        /* ===== Design Tokens ===== */
+        :root {
+            --ink: #1B2A4A;
+            --accent: #C4704B;
+            --accent-hover: #A85C3A;
+            --accent-glow: rgba(196, 112, 75, 0.12);
+            --bg: #FAFAF7;
+            --bg-warm: #F3F0EB;
+            --bg-dark: #1B2A4A;
+            --text: #3A3A3A;
+            --text-mid: #555;
+            --text-light: #888;
+            --border: rgba(27, 42, 74, 0.07);
+            --white: #FFFFFF;
+
+            --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+            --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* ===== Reset ===== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            font-size: 1.06rem;
+            font-weight: 400;
+            line-height: 1.76;
+            color: var(--text);
+            background-color: var(--bg);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Grain texture overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0.018;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size: 256px 256px;
+        }
+
+        img { max-width: 100%; height: auto; display: block; }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        a:hover { color: var(--accent-hover); }
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 2px;
+        }
+
+        /* ===== Typography ===== */
+        h1, h2, h3 {
+            font-family: var(--font-serif);
+            font-weight: 400;
+            color: var(--ink);
+        }
+
+        p + p { margin-top: 1rem; }
+
+        /* ===== Editorial Grid ===== */
+        .grid {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 48px;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .grid-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            padding-top: 0.35rem;
+        }
+
+        .grid-content {
+            max-width: 600px;
+        }
+
+        /* ===== Sections ===== */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section--border {
+            border-top: 1px solid var(--border);
+        }
+
+        .section--warm {
+            background-color: var(--bg-warm);
+        }
+
+        .section--dark {
+            background-color: var(--bg-dark);
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .section--dark a:focus-visible {
+            outline-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 2.8vw, 2.3rem);
+            line-height: 1.15;
+            margin-bottom: 1.25rem;
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            min-height: 100vh;
+            min-height: 100svh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 64px;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 40px 40px 80px;
+            position: relative;
+        }
+
+        .hero-text {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .hero-name {
+            font-size: clamp(3rem, 5.5vw, 4.8rem);
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+        }
+
+        .hero-headline {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+            color: var(--accent);
+            margin-top: clamp(16px, 2vw, 28px);
+            line-height: 1.35;
+        }
+
+        .hero-tagline {
+            font-size: 0.95rem;
+            color: var(--text-mid);
+            margin-top: clamp(12px, 1.5vw, 20px);
+            line-height: 1.65;
+        }
+
+        .hero-tagline .dot {
+            margin: 0 6px;
+            opacity: 0.4;
+        }
+
+        .hero-photo-col {
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-photo {
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 16px 48px rgba(27, 42, 74, 0.1);
+            transition: transform 0.8s var(--ease);
+        }
+
+        .hero-photo:hover {
+            transform: scale(1.04);
+        }
+
+        .hero-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: contrast(97%) saturate(92%) brightness(102%);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--ink);
+            opacity: 0;
+            animation: scrollFade 0.6s ease forwards 1.2s, bounce 2.5s ease infinite 1.8s;
+        }
+
+        @keyframes scrollFade {
+            to { opacity: 0.4; }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-6px); }
+            60% { transform: translateX(-50%) translateY(-3px); }
+        }
+
+        /* Hero entrance animations */
+        .hero-enter {
+            opacity: 0;
+            transform: translateY(24px);
+            animation: slideUp 0.7s var(--ease) forwards;
+        }
+        .hero-enter:nth-child(1) { animation-delay: 0.05s; }
+        .hero-enter:nth-child(2) { animation-delay: 0.2s; }
+        .hero-enter:nth-child(3) { animation-delay: 0.35s; }
+
+        .hero-photo-enter {
+            opacity: 0;
+            transform: scale(0.94);
+            animation: scaleIn 0.8s var(--ease) forwards 0.15s;
+        }
+
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scaleIn {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* ===== Bio ===== */
+        .bio-closing {
+            font-style: italic;
+            color: var(--text-mid);
+        }
+
+        /* ===== Section Logo ===== */
+        .section-logo {
+            display: block;
+            height: 56px;
+            width: auto;
+            margin-bottom: 1.5rem;
+            object-fit: contain;
+            opacity: 0.88;
+            transition: opacity 0.3s ease;
+        }
+
+        .section-logo:hover {
+            opacity: 1;
+        }
+
+        .section-logo--round {
+            border-radius: 50%;
+        }
+
+        /* ===== Stat ===== */
+        .stat {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .stat-number {
+            font-family: var(--font-serif);
+            font-size: clamp(2.4rem, 4vw, 3.2rem);
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.88rem;
+            color: var(--text-mid);
+        }
+
+        /* ===== Link Arrow ===== */
+        .link-arrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 1.25rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--accent);
+            transition: gap 0.3s ease, color 0.3s ease;
+        }
+        .link-arrow:hover {
+            gap: 12px;
+            color: var(--accent-hover);
+        }
+        .link-arrow svg {
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+        .link-arrow:hover svg {
+            transform: translateX(3px);
+        }
+
+        /* ===== Buttons ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-family: var(--font-sans);
+            font-size: 0.92rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn svg {
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+        .btn:hover svg {
+            transform: translateX(3px);
+        }
+
+        .btn--filled {
+            background-color: var(--accent);
+            color: var(--white);
+            box-shadow: 0 2px 8px rgba(196, 112, 75, 0.18);
+        }
+        .btn--filled:hover {
+            background-color: var(--accent-hover);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(196, 112, 75, 0.25);
+        }
+
+        .btn--ghost {
+            background: transparent;
+            color: var(--accent);
+            border: 1.5px solid rgba(196, 112, 75, 0.35);
+        }
+        .btn--ghost:hover {
+            border-color: var(--accent);
+            background-color: var(--accent-glow);
+            color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Dark variant buttons */
+        .btn--filled-dark {
+            background-color: var(--accent);
+            color: var(--white);
+            box-shadow: 0 4px 16px rgba(196, 112, 75, 0.3);
+        }
+        .btn--filled-dark:hover {
+            background-color: var(--accent-hover);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(196, 112, 75, 0.4);
+        }
+
+        .btn--ghost-dark {
+            background: transparent;
+            color: rgba(255, 255, 255, 0.85);
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+        }
+        .btn--ghost-dark:hover {
+            border-color: rgba(255, 255, 255, 0.5);
+            background-color: rgba(255, 255, 255, 0.06);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .btn:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+        .section--dark .btn:focus-visible {
+            outline-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 1.75rem;
+        }
+
+        .btn-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* ===== Arrow SVG helper ===== */
+        .arrow-icon {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ===== Social Proof Cards ===== */
+        .proof-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .proof-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 32px 28px;
+            box-shadow: 0 2px 12px rgba(27, 42, 74, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .proof-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 28px rgba(27, 42, 74, 0.08);
+        }
+
+        .proof-quote-mark {
+            font-family: var(--font-serif);
+            font-size: 3.5rem;
+            line-height: 1;
+            color: var(--accent);
+            opacity: 0.25;
+            position: absolute;
+            top: 20px;
+            left: 24px;
+            user-select: none;
+        }
+
+        .proof-card blockquote {
+            font-style: italic;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text);
+            margin-top: 12px;
+        }
+
+        .proof-card .proof-name {
+            font-weight: 600;
+            font-size: 0.82rem;
+            color: var(--text);
+            margin-top: 16px;
+        }
+
+        .proof-card .proof-role {
+            font-size: 0.78rem;
+            color: var(--text-light);
+        }
+
+        /* ===== Contact ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .contact-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 3.5vw, 2.8rem);
+            color: var(--white);
+            line-height: 1.15;
+            margin-bottom: 1.25rem;
+        }
+
+        .contact-text {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .contact-subtle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 20px;
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.45);
+            transition: color 0.3s ease;
+        }
+        .contact-subtle:hover {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* ===== Footer ===== */
+        .footer {
+            background-color: var(--bg-dark);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 24px 40px;
+            text-align: center;
+        }
+
+        .footer p {
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ===== Scroll Reveal ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* ===== Responsive: Tablet ≤900px ===== */
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                min-height: auto;
+                padding: 100px 32px 64px;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .hero-photo-col { order: -1; }
+
+            .hero-photo {
+                width: 280px;
+                height: 280px;
+            }
+
+            .hero-text { align-items: center; }
+
+            .scroll-indicator { display: none; }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 0 32px;
+            }
+
+            .grid-label {
+                padding-top: 0;
+            }
+
+            .section {
+                padding: 64px 0;
+            }
+
+            .proof-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 0 32px;
+                text-align: center;
+            }
+
+            .contact-title br { display: none; }
+
+            .btn-stack {
+                align-items: center;
+            }
+
+            .footer { padding: 24px 32px; }
+        }
+
+        /* ===== Responsive: Mobile ≤520px ===== */
+        @media (max-width: 520px) {
+            .hero {
+                padding: 72px 20px 32px;
+            }
+
+            .hero-name {
+                font-size: 2.6rem;
+            }
+
+            .hero-headline {
+                font-size: 1.15rem;
+            }
+
+            .hero-photo {
+                width: 220px;
+                height: 220px;
+            }
+
+            .hero-tagline .dot { display: none; }
+            .hero-tagline { line-height: 1.8; }
+
+            .grid { padding: 0 20px; }
+
+            .section { padding: 48px 0; }
+
+            .section-title { font-size: 1.6rem; }
+
+            body { font-size: 1rem; }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .btn-stack { width: 100%; }
+
+            .contact-grid { padding: 0 20px; }
+
+            .footer { padding: 24px 20px; }
+        }
+
+        /* ===== Reduced Motion ===== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            html { scroll-behavior: auto; }
+            .hero-enter, .hero-photo-enter, .scroll-indicator {
+                opacity: 1;
+                transform: none;
+            }
+            .reveal { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="hero-text">
+            <h1 class="hero-name hero-enter">Daan Bakker</h1>
+            <p class="hero-headline hero-enter">Van persoonlijke groei tot maatschappelijke impact</p>
+            <p class="hero-tagline hero-enter">Projectofficier bij MDT Missie<span class="dot" aria-hidden="true">&middot;</span>Medeoprichter In the Lead<span class="dot" aria-hidden="true">&middot;</span>Trainer ademhaling &amp; persoonlijke ontwikkeling</p>
+        </div>
+        <div class="hero-photo-col">
+            <div class="hero-photo hero-photo-enter">
+                <img src="portrait.jpg" alt="Portretfoto van Daan Bakker" width="380" height="380" loading="eager">
+            </div>
+        </div>
+        <a href="#bio" class="scroll-indicator" aria-label="Scroll naar beneden">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </a>
+    </header>
+
+    <main>
+
+        <!-- Bio -->
+        <section class="section section--border" id="bio">
+            <div class="grid">
+                <div class="grid-label reveal">Over Daan</div>
+                <div class="grid-content reveal">
+                    <p>Ik bouw aan veerkracht. Dat is de rode draad in alles wat ik doe: bij het individu, binnen teams en in de samenleving.</p>
+                    <p>Als projectofficier bij MDT Missie bouw ik aan een programma dat duizenden jongeren hun plek laat vinden. Met In the Lead help ik young professionals koers te kiezen. En als trainer gebruik ik de kracht van ademhaling en koude om mensen mentaal en fysiek weerbaar te maken.</p>
+                    <p class="bio-closing">Geen theorie vanaf de zijlijn, maar de diepte in. Met energie, eerlijkheid en — als je durft — een koude duik.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MDT Missie -->
+        <section class="section section--border" id="mdt-missie">
+            <div class="grid">
+                <div class="grid-label reveal">Maatschappelijke impact</div>
+                <div class="grid-content reveal">
+                    <a href="https://mdtmissie.nl" target="_blank" rel="noopener"><img src="logo-mdt.png" alt="Logo MDT Missie" class="section-logo section-logo--round"></a>
+                    <h2 class="section-title">MDT Missie</h2>
+                    <div class="stat">
+                        <span class="stat-number">2.000+</span>
+                        <span class="stat-label">jongeren ontwikkeld</span>
+                    </div>
+                    <p>Bij MDT Missie dragen we bij aan de ontwikkeling van jongeren tussen de 17 en 30 en hun verbinding met de samenleving. Een programma dat militaire training combineert met maatschappelijke dienstverlening — opgeschaald van 45 naar meer dan 2.000 deelnemers. Een prachtig initiatief waar ik mede leiding aan mag geven.</p>
+                    <a href="https://mdtmissie.nl" target="_blank" rel="noopener" class="link-arrow">
+                        Meer over MDT Missie
+                        <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="8" x2="14" y2="8"/><polyline points="9 3 14 8 9 13"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- In the Lead & Training -->
+        <section class="section section--warm" id="in-the-lead">
+            <div class="grid">
+                <div class="grid-label reveal">Persoonlijke ontwikkeling</div>
+                <div class="grid-content reveal">
+                    <a href="https://in-the-lead.nl" target="_blank" rel="noopener"><img src="logo-itl.png" alt="Logo In the Lead" class="section-logo"></a>
+                    <h2 class="section-title">In the Lead</h2>
+                    <p>Hét persoonlijke ontwikkelprogramma voor jonge professionals. Samen met een sterk team geef ik trainingen gericht op ademhaling, koude en mentale veerkracht — voor organisaties, vriendengroepen of als individu. Praktisch, persoonlijk en met energie.</p>
+                    <div class="btn-group">
+                        <a href="https://in-the-lead.nl" target="_blank" rel="noopener" class="btn btn--ghost">
+                            Ontdek In the Lead
+                            <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="8" x2="14" y2="8"/><polyline points="9 3 14 8 9 13"/></svg>
+                        </a>
+                        <a href="#contact" class="btn btn--filled">
+                            Neem contact op
+                            <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="8" x2="14" y2="8"/><polyline points="9 3 14 8 9 13"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Proof -->
+        <!-- VERVANG: vul hier echte quotes in wanneer beschikbaar -->
+        <section class="section section--warm" id="social-proof">
+            <div class="grid">
+                <div class="grid-label reveal">Reacties</div>
+                <div class="grid-content" style="max-width: none;">
+                    <div class="proof-grid">
+                        <div class="proof-card reveal">
+                            <span class="proof-quote-mark" aria-hidden="true">&ldquo;</span>
+                            <blockquote>De training van Daan heeft ons team op een andere manier naar samenwerking laten kijken. Nuchter, praktisch en met energie.</blockquote>
+                            <p class="proof-name">Naam</p>
+                            <p class="proof-role">Functie, organisatie</p>
+                        </div>
+                        <div class="proof-card reveal">
+                            <span class="proof-quote-mark" aria-hidden="true">&ldquo;</span>
+                            <blockquote>Wat Daan bijzonder maakt is dat hij theorie direct omzet in iets dat je voelt. De ademhalingssessie was een eye-opener.</blockquote>
+                            <p class="proof-name">Naam</p>
+                            <p class="proof-role">Deelnemer, In the Lead</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="section section--dark" id="contact" style="padding: 100px 0;">
+            <div class="contact-grid">
+                <div class="reveal">
+                    <h2 class="contact-title">Laten we<br>kennismaken</h2>
+                    <p class="contact-text">Wil je een ademhalings- of koudetraining voor je team? Ben je benieuwd naar In the Lead voor jouw organisatie? Of gewoon eens sparren? Stuur me een bericht — ik reageer altijd.</p>
+                </div>
+                <div class="reveal">
+                    <div class="btn-stack">
+                        <a href="mailto:dmabakker@hotmail.com" class="btn btn--filled-dark">
+                            Stuur een e-mail
+                            <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="8" x2="14" y2="8"/><polyline points="9 3 14 8 9 13"/></svg>
+                        </a>
+                        <a href="https://linkedin.com/in/dmabakker" target="_blank" rel="noopener" class="btn btn--ghost-dark">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                            Verbind op LinkedIn
+                        </a>
+                    </div>
+                    <a href="https://linkedin.com/in/dmabakker" target="_blank" rel="noopener" class="contact-subtle">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        linkedin.com/in/dmabakker
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; <span data-year>2026</span> Daan Bakker</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Scroll reveal
+            var reveals = document.querySelectorAll('.reveal');
+            if (!('IntersectionObserver' in window)) {
+                reveals.forEach(function (el) { el.classList.add('visible'); });
+                return;
+            }
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+            reveals.forEach(function (el) { observer.observe(el); });
+
+            // Dynamic year
+            var y = document.querySelector('[data-year]');
+            if (y) y.textContent = new Date().getFullYear();
+        });
+    </script>
+
+</body>
+</html>
